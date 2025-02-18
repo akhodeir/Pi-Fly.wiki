@@ -7,3 +7,6 @@ Currently, the new releases of RPI operating system "Bookworm" has CONFIG_STRICT
     # CONFIG_STRICT_DEVMEM is not set
 
 Initial OBAL was based on 32-bit which limit the speed of the system since the application access 32 bits then 32 bits in the memory.
+
+
+OBAL_V2 is based on 64-bit Bookworm. 
