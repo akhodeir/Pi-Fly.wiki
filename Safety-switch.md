@@ -1,0 +1,1 @@
+The design of safety switch in OBAL_V1 is wrong.
