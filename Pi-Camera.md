@@ -1,0 +1,1 @@
+There is a slot on the board to allow Pi Camera.
