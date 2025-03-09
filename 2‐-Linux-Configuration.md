@@ -16,3 +16,6 @@ Open terminal and run the following command :
 
 The above command will configure I2C, I2C speed, enable UART, enable SPI, create service for the executable to start with the system, create service for Pi Camera and isolate CPU3 for your executable. 
 
+The "--ip" is the IP address of the Ground Station that will receive the telemetry.
+The "--ip" is the name of executable.
+
