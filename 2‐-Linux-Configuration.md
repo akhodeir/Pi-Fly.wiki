@@ -21,7 +21,7 @@ and place the executable (arducopter, arduplane ,rover) in the same path of the 
 Open terminal on RPI4 and run the following command : 
 
     $ cd /home/pi
-    $ sudo python3 install.py --ip=1192.168.178.20 --app=arducopter
+    $ sudo python3 install.py --ip=192.168.178.20 --app=arducopter
 
 The above command will configure I2C, I2C speed, enable UART, enable SPI, create service for the executable to start with the system, create service for Pi Camera and isolate CPU3 for your executable. 
 
