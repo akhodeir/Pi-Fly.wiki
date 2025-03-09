@@ -6,10 +6,9 @@ Initial OBAL requires to follow several steps to configure RPI linux kernel to:
 5. Create linux service for Ardupilot
 6. Isolate one or two cores for running Arudpilot
 
-
 OBAL_V2 use a python script to automatize all above steps. You just run it and the magic happens.
 
-To start, please place the executable (arducopter, arduplane ,rover) in the same path of the python script.
+To start, please transfer the install.py to RPI4 and place the executable (arducopter, arduplane ,rover) in the same path of the python script.
 Open terminal and run the following command : 
 
     $ python3 install.py --ip=1192.168.178.20 --app=arducopter
