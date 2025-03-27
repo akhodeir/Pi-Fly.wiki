@@ -31,7 +31,7 @@ AHRS_ORIENTATION Yaw 270
 ```
 
 ### 🔹 **Communication Protocol:**
-Set the communication protocol to **IBUS**:
+Set the communication protocol to **SBUS**:
 
 ```sh
 RC_PROTOCOLS = SBUS
