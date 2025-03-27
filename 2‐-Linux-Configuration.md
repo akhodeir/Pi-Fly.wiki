@@ -29,52 +29,94 @@ The "--ip" is the IP address of the Ground Station that will receive the telemet
 The "--ip" is the name of executable.
 
 
-## systemd Service Configuration Explanation
+# Autopilot Service - systemd Configuration
 
-### 1. Restart Behavior
-- **`Restart=on-failure`**  
-  - Automatically restarts the service if it **exits with a failure** (non-zero status).
-  - Does **not** restart if the service exits normally.
-  - Other options:  
-    - `always` – Restart regardless of exit status.  
-    - `on-abnormal` – Restart on crashes (e.g., segmentation faults).  
-    - `on-success` – Restart only if the service exits cleanly.  
+## Overview
+This **systemd** service runs an **autopilot application**, handling telemetry and serial communication.  
+It ensures high-priority execution with **real-time I/O scheduling**, CPU affinity, and automatic restart on failure.
 
-### 2. CPU Affinity
-- **`CPUAffinity=3`**  
-  - Binds the process to specific **CPU cores**.
-  - The number `3` in binary (`00000011`) means **CPU cores 0 and 1** are selected.
-  - Example:  
-    - `CPUAffinity=0 2 4` – Runs only on CPU cores **0, 2, and 4**.
+---
 
-### 3. I/O Scheduling
-- **`IOSchedulingClass=real-time`**  
-  - Defines the **I/O priority** level for the process.
-  - Available options:
-    - `none` (default)
-    - `idle` (lowest priority)
-    - `best-effort` (default for most processes)
-    - `real-time` (highest priority, requires root permissions)
+## 📜 Service Configuration Breakdown
 
-- **`IOSchedulingPriority=0`**  
-  - Sets the **priority within the I/O scheduling class**.
-  - For `real-time`, the priority ranges from **0 (highest) to 7 (lowest)**.
-  - A lower value gives the process faster **disk access**.
+### 1️⃣ Service Description
+```ini
+Description=Autopilot service
+```
+- Provides a **brief description** of the service.
 
-### 4. Process Priority
-- **`LimitNICE=-10`**  
-  - Defines the **lowest nice value** the process can have.
-  - The **nice value** controls CPU priority (-20 = highest priority, 19 = lowest).
-  - Setting `LimitNICE=-10` allows the process to **run at higher CPU priority**.
+### 2️⃣ Service Start Dependencies
+```ini
+After=systemd-modules-load.service
+```
+- Ensures the service **starts only after kernel modules are loaded**.
+- Essential for hardware requiring module-based drivers.
 
-### Summary
-This configuration optimizes the service by:
-✅ Ensuring it **restarts on failure**  
-✅ Assigning it to **specific CPU cores**  
-✅ Giving it **high-priority real-time I/O scheduling**  
-✅ Allowing **higher CPU priority** (`nice -10`)  
+### 3️⃣ Service Type
+```ini
+Type=simple
+```
+- Runs the command **directly** without forking.
 
-This setup is ideal for **latency-sensitive or real-time applications**.
+### 4️⃣ Command Execution
+```ini
+ExecStart={appPath} --serial0 udp:{ip}:14550:bcast --serial4 /dev/ttyAMA4
+```
+- **`{appPath}`** → The full path to the autopilot executable.
+- **Serial ports**:
+  - `--serial0 udp:{ip}:14550:bcast` → Sends telemetry data over **UDP broadcast** to port **14550**.
+  - `--serial4 /dev/ttyAMA4` → Uses **serial port `/dev/ttyAMA4`** for another communication channel.
+
+### 5️⃣ Restart Policy
+```ini
+Restart=on-failure
+```
+- Automatically restarts the service **if it crashes or fails**.
+
+### 6️⃣ CPU Affinity
+```ini
+CPUAffinity=3
+```
+- Binds the process to **CPU core 3** for optimized performance.
+
+### 7️⃣ I/O Scheduling
+```ini
+IOSchedulingClass=real-time
+IOSchedulingPriority=0
+```
+- **`IOSchedulingClass=real-time`** → Gives the process **high-priority disk access**.
+- **`IOSchedulingPriority=0`** → The highest priority level within **real-time I/O scheduling**.
+
+### 8️⃣ Process Priority
+```ini
+LimitNICE=-10
+```
+- Allows the process to have a **higher CPU priority** (`nice -10`).
+- **Lower nice values = higher priority** (range: `-20` to `19`).
+
+### 9️⃣ Installation Target
+```ini
+[Install]
+WantedBy=multi-user.target
+```
+- Ensures the service **starts automatically on boot** in a multi-user environment.
+
+---
+
+## ✅ Summary
+This **autopilot systemd service**:
+✔️ Starts **after kernel modules are loaded**  
+✔️ Runs the autopilot application with **UDP and serial communication**  
+✔️ **Restarts automatically** if it fails  
+✔️ Uses **CPU core 3** for performance optimization  
+✔️ Has **real-time I/O scheduling** for low-latency operation  
+✔️ Runs with **higher CPU priority (`nice -10`)**  
+
+---
+
+## ✈️ **Use Case**
+This service is designed for **autonomous flight control**, telemetry handling, and efficient serial communication. 🚀  
+Let me know if you need modifications! 📡
 
 
 # Pi Camera as a Webcam - systemd Service Configuration
