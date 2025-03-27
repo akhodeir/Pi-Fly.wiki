@@ -11,11 +11,6 @@ ssh pi@192.168.178.93
 - `192.168.178.93` → The **IP address** of your Raspberry Pi.
 
 ---
-
-## ✅ **Summary**
-Use the above command to **remotely access** your Raspberry Pi via **SSH**. Let me know if you need further help! 😃
-
-
 ## 🛠 **Stop Bluetooth on Raspberry Pi**
 
 To **disable and stop Bluetooth** on your Raspberry Pi, run the following commands:
