@@ -1,7 +1,7 @@
 ### Raspberry Pi 4
 The Raspberry Pi 4 serves as the main processing unit for the system, offering powerful performance for running Ardupilot and related applications.
 
-### Quad Frame: [F450]
+### Quad Frame: F450
 The quad frame used is the popular F450, known for its durability and stability.
 
 ### RC Controller: [FlySky FS-i6X](https://www.flysky-cn.com/fsi6x)
