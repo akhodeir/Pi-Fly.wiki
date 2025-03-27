@@ -119,7 +119,19 @@ i2cdump -y 1 0x68
 ```
 
 ---
+## 🛠 **Check Task for ArduCopter**
 
+To check the task (process) related to **ArduCopter**, use the following command:
+
+```sh
+ps -eo pid,comm,psr | grep arducopter
+```
+
+### 🔹 **Explanation:**
+- `ps -eo pid,comm,psr` → Lists all processes along with their **PID**, **command name**, and **processor**.
+- `grep arducopter` → Filters the output to show only the **ArduCopter** process.
+
+---
 ## 🛠 **Reboot and Shutdown Commands**
 
 ### 🔹 **Reboot the System:**
