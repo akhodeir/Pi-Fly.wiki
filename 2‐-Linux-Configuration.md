@@ -28,3 +28,50 @@ The above command will configure I2C, I2C speed, enable UART, enable SPI, create
 The "--ip" is the IP address of the Ground Station that will receive the telemetry.
 The "--ip" is the name of executable.
 
+
+## systemd Service Configuration Explanation
+
+### 1. Restart Behavior
+- **`Restart=on-failure`**  
+  - Automatically restarts the service if it **exits with a failure** (non-zero status).
+  - Does **not** restart if the service exits normally.
+  - Other options:  
+    - `always` – Restart regardless of exit status.  
+    - `on-abnormal` – Restart on crashes (e.g., segmentation faults).  
+    - `on-success` – Restart only if the service exits cleanly.  
+
+### 2. CPU Affinity
+- **`CPUAffinity=3`**  
+  - Binds the process to specific **CPU cores**.
+  - The number `3` in binary (`00000011`) means **CPU cores 0 and 1** are selected.
+  - Example:  
+    - `CPUAffinity=0 2 4` – Runs only on CPU cores **0, 2, and 4**.
+
+### 3. I/O Scheduling
+- **`IOSchedulingClass=real-time`**  
+  - Defines the **I/O priority** level for the process.
+  - Available options:
+    - `none` (default)
+    - `idle` (lowest priority)
+    - `best-effort` (default for most processes)
+    - `real-time` (highest priority, requires root permissions)
+
+- **`IOSchedulingPriority=0`**  
+  - Sets the **priority within the I/O scheduling class**.
+  - For `real-time`, the priority ranges from **0 (highest) to 7 (lowest)**.
+  - A lower value gives the process faster **disk access**.
+
+### 4. Process Priority
+- **`LimitNICE=-10`**  
+  - Defines the **lowest nice value** the process can have.
+  - The **nice value** controls CPU priority (-20 = highest priority, 19 = lowest).
+  - Setting `LimitNICE=-10` allows the process to **run at higher CPU priority**.
+
+### Summary
+This configuration optimizes the service by:
+✅ Ensuring it **restarts on failure**  
+✅ Assigning it to **specific CPU cores**  
+✅ Giving it **high-priority real-time I/O scheduling**  
+✅ Allowing **higher CPU priority** (`nice -10`)  
+
+This setup is ideal for **latency-sensitive or real-time applications**.
