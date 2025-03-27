@@ -1,3 +1,4 @@
+# Problem Statement in Initial OBAL
 Initial OBAL requires to follow several steps to configure RPI linux kernel to: 
 1. Enable I2C
 2. Configure I2C speed -> 400KHz 
@@ -6,27 +7,57 @@ Initial OBAL requires to follow several steps to configure RPI linux kernel to:
 5. Create linux service for Ardupilot
 6. Isolate one or two cores for running Arudpilot
 
-OBAL_V2 use a python script to automatize all above steps. You just run it and the magic happens.
+# OBAL_V2 - Automated Installation Script for ArduPilot on Raspberry Pi 4
 
+## 🚀 Overview
+**OBAL_V2** provides a **Python script** (`install.py`) that automates the entire setup process for running **ArduPilot** on a Raspberry Pi 4.  
+With a single command, it configures the system, sets up services, and ensures optimal performance.  
 
-To start, please transfer the install.py to RPI4 
+---
 
-    $ scp arducopter pi@192.168.178.93:/home/pi/
-    $ scp install.py pi@192.168.178.93:/home/pi/
+## 📥 **Step 1: Transfer Files to Raspberry Pi 4**
+To begin, transfer the **ArduPilot executable** and **`install.py`** to your Raspberry Pi 4.  
 
-here I transfer arducopter executable and install.py to my RPI4. My RPI4 has ip address 192.168.178.93
+Run the following commands on your local machine:  
+```sh
+scp arducopter pi@192.168.178.93:/home/pi/
+scp install.py pi@192.168.178.93:/home/pi/
+```
+### 🔹 Explanation:
+- The **`scp` command** transfers files over SSH.
+- Replace **`arducopter`** with the correct executable (`arducopter`, `arduplane`, or `rover`).
+- Ensure the **IP address** (`192.168.178.93`) matches your **Raspberry Pi 4**.
 
+---
 
-and place the executable (arducopter, arduplane ,rover) in the same path of the python script.
-Open terminal on RPI4 and run the following command : 
+## 🛠 **Step 2: Run the Installation Script**
+Once the files are transferred, **log into the Raspberry Pi 4** and execute the script:  
 
-    $ cd /home/pi
-    $ sudo python3 install.py --ip=192.168.178.20 --app=arducopter
+```sh
+cd /home/pi
+sudo python3 install.py --ip=192.168.178.20 --app=arducopter
+```
 
-The above command will configure I2C, I2C speed, enable UART, enable SPI, create service for the executable to start with the system, create service for Pi Camera and isolate CPU3 for your executable. 
+### 🔹 Parameters:
+- **`--ip=192.168.178.20`** → The **IP address of the Ground Station** receiving telemetry.
+- **`--app=arducopter`** → The name of the **ArduPilot executable** (`arducopter`, `arduplane`, or `rover`).
 
-The "--ip" is the IP address of the Ground Station that will receive the telemetry.
-The "--ip" is the name of executable.
+---
+
+## ⚙️ **What Does the Script Do?**
+The `install.py` script performs the following tasks automatically:
+✔️ **Configures I2C**  
+✔️ **Optimizes I2C speed**  
+✔️ **Enables UART & SPI**  
+✔️ **Creates a systemd service** for the executable to **start on boot**  
+✔️ **Creates a systemd service** for the **Pi Camera**  
+✔️ **Isolates CPU2[Pi Camera] and CPU3[Ardupilot]** for optimized performance  
+
+---
+
+## ✅ **Summary**
+With **OBAL_V2**, setting up **ArduPilot on Raspberry Pi 4** is quick and hassle-free! 🚀  
+If you have any questions
 
 
 # Autopilot Service - systemd Configuration
