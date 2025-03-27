@@ -75,3 +75,81 @@ This configuration optimizes the service by:
 ✅ Allowing **higher CPU priority** (`nice -10`)  
 
 This setup is ideal for **latency-sensitive or real-time applications**.
+
+
+# Pi Camera as a Webcam - systemd Service Configuration
+
+## Overview
+This **systemd** service configures a Raspberry Pi to stream video from the **Pi Camera** using `rpicam-vid` and `GStreamer`.  
+It outputs an **H.264 RTP stream** over UDP to a specified IP and port.
+
+---
+
+## 📜 Pi Camera Service Configuration Breakdown
+
+### 1️⃣ Service Description
+```ini
+Description=Run Pi Camera as Webcam
+```
+- Provides a **brief description** of what the service does.
+
+### 2️⃣ Service Start Dependencies
+```ini
+After=network.target
+```
+- Ensures the service starts **only after the network is available**.
+
+### 3️⃣ Service Type
+```ini
+Type=simple
+```
+- Runs the command **directly** without forking a new process.
+
+### 4️⃣ Restart Policy
+```ini
+Restart=on-failure
+```
+- Automatically restarts the service **if it crashes or fails**.
+- Useful for maintaining continuous video streaming.
+
+### 5️⃣ Command Execution
+```ini
+ExecStart=/bin/sh -c "rpicam-vid -n --width 1280 --height 720 -b 1000000 --framerate 15 -t 0 -o - | gst-launch-1.0 -v fdsrc ! h264parse ! rtph264pay config-interval=10 pt=96 ! udpsink host={ip} port=9000"
+```
+- **`rpicam-vid`** captures video from the **Raspberry Pi Camera** with:
+  - `--width 1280 --height 720` → Sets **720p resolution**.
+  - `-b 1000000` → Bitrate set to **1 Mbps**.
+  - `--framerate 15` → Captures video at **15 FPS**.
+  - `-t 0` → Runs indefinitely.
+  - `-o -` → Outputs video **to stdout**.
+
+- **`gst-launch-1.0`** pipes the video stream to **GStreamer**, which:
+  - **Parses H.264 video** (`h264parse`).
+  - **Encapsulates it into RTP packets** (`rtph264pay`).
+  - **Streams it over UDP** (`udpsink host={ip} port=9000`).
+
+### 6️⃣ CPU Affinity
+```ini
+CPUAffinity=2
+```
+- Runs the process **only on CPU core 2**, optimizing performance.
+
+### 7️⃣ Restart Policy (Duplicate Entry)
+```ini
+Restart=on-failure
+```
+- **(Redundant)**: Already declared earlier, can be removed.
+
+### 8️⃣ Installation Target
+```ini
+[Install]
+WantedBy=default.target
+```
+- Ensures the service **starts automatically** on boot.
+
+---
+
+## ✅ Summary
+This **systemd service**:
+✔️ Captures video from
+
