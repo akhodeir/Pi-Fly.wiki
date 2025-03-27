@@ -10,6 +10,9 @@ We use the FlySky FS-i6X RC controller for seamless control and reliable perform
 ### RC Receiver: [FlySky 2.4G 6CH FS-iA6B](https://www.flysky-cn.com/ia6b-canshu)
 The FlySky FS-iA6B receiver provides reliable 2.4G communication with the controller.
 
+### GPS: [HGLRC M100-5883 GPS](https://www.hglrc.com/products/m100-5883-gps)
+The HGLRC M100-5883 GPS include digital compass (QMC5883L) and it also provides precise GPS navigation, enabling accurate positioning and flight control for autonomous operations.
+
 ### Ardupilot Power Module
 The Ardupilot power module is used to measure the voltage and current provided to the flight controller, ensuring reliable power monitoring during flight.
 
