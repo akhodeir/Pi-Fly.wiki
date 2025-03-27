@@ -103,7 +103,10 @@ gst-launch-1.0 -v udpsrc port=9000 caps='application/x-rtp, media=(string)video,
 ## 🛠 **I2C Commands for Raspberry Pi**
 
 ### 🔹 **Detect I2C Devices:**
-
+Install tools : 
+```sh
+sudo apt-get install i2c-tools
+```
 To detect devices connected to the I2C bus, use the following command:
 
 ```sh
