@@ -11,6 +11,25 @@ ssh pi@192.168.178.93
 - `192.168.178.93` → The **IP address** of your Raspberry Pi.
 
 ---
+## 🛠 **Transfer Files Using SCP**
+
+### 🔹 **Transfer `arducopter` to Raspberry Pi:**
+
+To transfer the **`arducopter`** file to your Raspberry Pi, use the following command:
+
+```sh
+scp arducopter pi@192.168.178.93:/home/pi
+```
+
+### 🔹 **Transfer `arducopter` from Raspberry Pi to Local Machine:**
+
+To transfer the **`arducopter`** file from your Raspberry Pi to your local machine, use this command:
+
+```sh
+scp pi@192.168.178.93:/home/pi/arducopter .
+```
+
+---
 ## 🛠 **Stop Bluetooth on Raspberry Pi**
 
 To **disable and stop Bluetooth** on your Raspberry Pi, run the following commands:
