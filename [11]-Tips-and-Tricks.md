@@ -149,5 +149,51 @@ To shut down your system immediately, use the following command:
 ```sh
 sudo shutdown -h now
 ```
+---
+## 🛠 **Using GPS Separately from ArduPilot**
+
+To use the GPS separately from **ArduPilot**, follow these steps:
+
+### 🔹 **Stop ArduPilot Service:**
+
+First, stop the ArduPilot service:
+
+```sh
+sudo systemctl stop ardupilot
+```
+
+### 🔹 **Update and Install GPS Packages:**
+
+Update the system and install the necessary GPS packages:
+
+```sh
+sudo apt-get update
+sudo apt-get install gpsd gpsd-clients
+```
+
+### 🔹 **Stop and Disable GPSD Socket:**
+
+Stop and disable the GPSD socket service:
+
+```sh
+sudo systemctl stop gpsd.socket
+sudo systemctl disable gpsd.socket
+```
+
+### 🔹 **Start GPSD with GPS Device:**
+
+Start the GPS daemon (gpsd) with your GPS device:
+
+```sh
+sudo gpsd /dev/ttyAMA4 -F /var/run/gpsd.sock -s 230400
+```
+
+### 🔹 **Check GPS Data:**
+
+Use the `cgps` command to display the GPS data:
+
+```sh
+cgps -s
+```
 
 ---
