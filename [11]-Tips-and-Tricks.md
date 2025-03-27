@@ -100,3 +100,42 @@ gst-launch-1.0 -v udpsrc port=9000 caps='application/x-rtp, media=(string)video,
 ```
 
 ---
+## 🛠 **I2C Commands for Raspberry Pi**
+
+### 🔹 **Detect I2C Devices:**
+
+To detect devices connected to the I2C bus, use the following command:
+
+```sh
+i2cdetect -y 1
+```
+
+### 🔹 **Dump I2C Device Data:**
+
+To dump the data of a specific I2C device (e.g., at address `0x68`), run:
+
+```sh
+i2cdump -y 1 0x68
+```
+
+---
+
+## 🛠 **Reboot and Shutdown Commands**
+
+### 🔹 **Reboot the System:**
+
+To reboot your system immediately, run the following command:
+
+```sh
+sudo reboot now
+```
+
+### 🔹 **Shutdown the System:**
+
+To shut down your system immediately, use the following command:
+
+```sh
+sudo shutdown -h now
+```
+
+---
