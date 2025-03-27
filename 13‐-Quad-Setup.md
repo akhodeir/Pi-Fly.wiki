@@ -1,4 +1,4 @@
-### Raspberry Pi 4
+### CPU : [Raspberry Pi 4](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)
 The Raspberry Pi 4 serves as the main processing unit for the system, offering powerful performance for running Ardupilot and related applications.
 
 ### Quad Frame: F450
