@@ -1,11 +1,39 @@
-# Problem Statement in Initial OBAL
-Initial OBAL requires to follow several steps to configure RPI linux kernel to: 
-1. Enable I2C
-2. Configure I2C speed -> 400KHz 
-3. Enable UART
-4. Enable SPI
-5. Create linux service for Ardupilot
-6. Isolate one or two cores for running Arudpilot
+# Initial OBAL Configuration for Raspberry Pi
+
+## 🚀 Overview
+The **initial OBAL setup** requires several steps to **configure the Raspberry Pi Linux kernel** for running **ArduPilot**.  
+These steps are essential to ensure proper communication and system optimization.
+
+---
+
+## ⚙️ **Steps to Configure RPI Linux Kernel**
+
+1. **Enable I2C**  
+   - I2C communication is enabled for peripheral devices like sensors.
+
+2. **Configure I2C Speed**  
+   - Set the I2C speed to **400 KHz** for improved data transfer rates.
+
+3. **Enable UART**  
+   - UART is activated to facilitate serial communication with connected devices.
+
+4. **Enable SPI**  
+   - SPI (Serial Peripheral Interface) is enabled for high-speed data transfer with external peripherals.
+
+5. **Create Linux Service for ArduPilot**  
+   - A systemd service is created to ensure **ArduPilot** starts automatically on boot.
+
+6. **Isolate One or Two CPU Cores for ArduPilot**  
+   - One or more CPU cores are isolated to **optimize performance** and ensure ArduPilot runs without interference from other processes.
+
+---
+
+## ✅ **Summary**
+
+The above steps are not easy and takes long time so I decided to automate it all 😃
+
+---
+
 
 # OBAL_V2 - Automated Installation Script for ArduPilot on Raspberry Pi 4
 
