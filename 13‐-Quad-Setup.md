@@ -1,0 +1,23 @@
+### Raspberry Pi 4
+The Raspberry Pi 4 serves as the main processing unit for the system, offering powerful performance for running Ardupilot and related applications.
+
+### Quad Frame: [F450]
+The quad frame used is the popular F450, known for its durability and stability.
+
+### RC Controller: [FlySky FS-i6X](https://www.flysky-cn.com/fsi6x)
+We use the FlySky FS-i6X RC controller for seamless control and reliable performance.
+
+### RC Receiver: [FlySky 2.4G 6CH FS-iA6B](https://www.flysky-cn.com/ia6b-canshu)
+The FlySky FS-iA6B receiver provides reliable 2.4G communication with the controller.
+
+### Ardupilot Power Module
+The Ardupilot power module is used to measure the voltage and current provided to the flight controller, ensuring reliable power monitoring during flight.
+
+### LiPo Battery: 6500mAh 60C
+The power source is a 6500mAh 60C LiPo battery, providing ample power for extended flight times and performance.
+
+### Display: SSD1306
+The SSD1306 is a small OLED display used for displaying status information and telemetry data in real-time.
+
+### ADC: ADS1115
+The ADS1115 is a 16-bit analog-to-digital converter (ADC) used for precise sensor readings and data acquisition of voltage and current of the LiPo battery.
