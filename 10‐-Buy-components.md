@@ -1,1 +1,0 @@
-Below are links to buy the required components. 
