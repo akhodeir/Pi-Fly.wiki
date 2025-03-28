@@ -30,6 +30,6 @@ You should see:
 
 ## ✅ **Summary**
 With the new **64-bit Bookworm** release, the need for kernel modifications is eliminated, improving overall performance and simplifying the setup. 🚀  
-Let me know if you need more details or have any questions! 😃
+
 
 ---
