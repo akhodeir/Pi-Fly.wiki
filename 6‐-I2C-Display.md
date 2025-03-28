@@ -1,1 +1,0 @@
-OBAL_V2 has a dedicated location for I2C Display.
