@@ -33,8 +33,13 @@ These steps are essential to ensure proper communication and system optimization
 The above steps are not easy and takes long time so I decided to automate it all 😃
 
 ---
+# OBAL_V2 - Install OS on Raspberry Pi 4
 
-
+![select OS](https://github.com/akhodeir/OBAL_V2/blob/main/photo/rpi_os.png)
+![select board](https://github.com/akhodeir/OBAL_V2/blob/main/photo/rpi_install.png)
+![configure OS](https://github.com/akhodeir/OBAL_V2/blob/main/photo/rpi_general.png)
+![configure SSH](https://github.com/akhodeir/OBAL_V2/blob/main/photo/rpi_ssh.png)
+---
 # OBAL_V2 - Automated Installation Script for ArduPilot on Raspberry Pi 4
 
 ## 🚀 Overview
