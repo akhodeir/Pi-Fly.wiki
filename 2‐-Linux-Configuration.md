@@ -96,6 +96,7 @@ If you have any questions
 # Autopilot Service - systemd Configuration
 
 ## Overview
+This section is to give more details about the created service via the script. there are no steps to follow.
 This **systemd** service runs an **autopilot application**, handling telemetry and serial communication.  
 It ensures high-priority execution with **real-time I/O scheduling**, CPU affinity, and automatic restart on failure.
 
@@ -186,6 +187,7 @@ Let me know if you need modifications! 📡
 # Pi Camera as a Webcam - systemd Service Configuration
 
 ## Overview
+This section is to give more details about the created service via the script. there are no steps to follow.
 This **systemd** service configures a Raspberry Pi to stream video from the **Pi Camera** using `rpicam-vid` and `GStreamer`.  
 It outputs an **H.264 RTP stream** over UDP to a specified IP and port.
 
