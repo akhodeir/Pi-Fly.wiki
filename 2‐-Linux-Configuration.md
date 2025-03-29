@@ -101,7 +101,9 @@ If you have any questions
 This section is to give more details about the created service via the script. there are no steps to follow.
 This **systemd** service runs an **autopilot application**, handling telemetry and serial communication.  
 It ensures high-priority execution with **real-time I/O scheduling**, CPU affinity, and automatic restart on failure.
-
+```sh
+sudo cat /lib/systemd/system/ardupilot.service
+```
 ---
 
 ## 📜 Service Configuration Breakdown
@@ -193,6 +195,9 @@ This section is to give more details about the created service via the script. t
 This **systemd** service configures a Raspberry Pi to stream video from the **Pi Camera** using `rpicam-vid` and `GStreamer`.  
 It outputs an **H.264 RTP stream** over UDP to a specified IP and port.
 
+```sh
+sudo cat /lib/systemd/system/picamera.service 
+```
 ---
 
 ## 📜 Pi Camera Service Configuration Breakdown
