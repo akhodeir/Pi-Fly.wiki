@@ -26,9 +26,27 @@ Use a **header jumper** to connect the **middle pin** with either **IBUS** or **
 - **IBUS** appears to be less responsive than SBUS and requires further investigation.  
 
 
+### Powering the System  
+There are **three ways** to power the system:  
 
-![power supply](https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_zone.png)
+1. **Power Module** – Provides **+5V**.  
+2. **UBEC (Universal Battery Eliminator Circuit)** – Provides **5V**.  
+3. **USB-C** – Powers the Raspberry Pi, which in turn powers the board.  
 
+⚠️ **Warning:** Never use more than **one power source** at a time, as this can **damage the Raspberry Pi or the board**.  
+
+![power supply](https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_zone.png)  
+
+**Note:** The measured **idle current** is **450 mA**.
+
+I added a **MOSFET (IRLML6344)** for **reverse polarity protection**.  
+- **IRLML6344 Specs:**  
+  - **RDS(on) max** = **29 mΩ**  
+  - **Id** = **5A**
+
+IRLML6344 is recommended if you are going to use UBEC. you can easily bypass it by connecting the drain to the source.
+
+power module (DF13 - 1.25mm grid) : 
 <img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_module.jpg" width="250" >  
 
 
