@@ -13,14 +13,16 @@ NTF_DISPLAY_TYPE ssd1306
 Set **Serial4** to connect to the **GPS** at **230400 baud rate**:
 
 ```sh
-Serial4 -> GPS -> 230400
+SERIAL4_BAUD 230400
+SERIAL_OPTIONS 0
+SERIAL4_PROTOCOL GPS
 ```
 
 ### 🔹 **RC5 Option (Arm/Disarm):**
 Set **RC5** to arm/disarm with **version 4.2 or higher**:
 
 ```sh
-rc5_option -> arm disarm 4.2 or higher
+RC5_OPTION -> ArmDisarm(4.2 or higher)
 ```
 
 ### 🔹 **AHRS Orientation:**
