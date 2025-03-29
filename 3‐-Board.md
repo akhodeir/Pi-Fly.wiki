@@ -1,20 +1,30 @@
-Initial OBAL use PWM/PPM as default receiver protocol. 
+## RC Input Protocols in OBAL  
 
-PWM is an analog protocol that uses multiple pins. This waste the RPI pins and add a lot of processing power for each pin to measure the PWM.
-PPM is analog signal and electrical noise can affect its measurements.
- 
-OBAL_V2 uses IBUS and SBUS which are digital protocol based on UART interface.
+### Initial OBAL (PWM/PPM)  
+The initial version of OBAL used **PWM** and **PPM** as the default receiver protocols:  
 
-There is two paths for the RCInput signal. one path (SBUS) that is connected to simple inverter ( transistor ). The other path (IBUS) is connected to simple voltage divider to convert the 5v of the RC receiver to 3.3v to be used with the RPI4.
+- **PWM** is an analog protocol that requires multiple pins, consuming valuable Raspberry Pi GPIO resources and increasing processing overhead.  
+- **PPM** is also an analog signal, making it susceptible to electrical noise, which can affect measurement accuracy.  
 
-![RCInput](https://github.com/akhodeir/OBAL_V2/blob/main/photo/RC_Input.png)
+### OBAL_V2 (IBUS/SBUS)  
+**OBAL_V2** improves upon the initial design by utilizing **IBUS** and **SBUS**, both of which are digital protocols that operate over a **UART interface**.  
 
-please use a header jumper to connect the middle pin with IBUS or SBUS.
+There are two signal paths for RC input:  
 
-<img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/header_jumper.jpg" width="250" >
+1. **SBUS Path** → Connected to a simple **inverter (transistor)**.  
+2. **IBUS Path** → Connected to a **voltage divider** to step down the 5V RC receiver signal to 3.3V, making it compatible with the Raspberry Pi 4.  
 
-I tested SBUS and it is very responsive and works very well. please use it.
-IBUS seems sluggish and needs more investigation. 
+![RCInput](https://github.com/akhodeir/OBAL_V2/blob/main/photo/RC_Input.png)  
+
+### Selecting IBUS or SBUS  
+Use a **header jumper** to connect the **middle pin** with either **IBUS** or **SBUS**.  
+
+<img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/header_jumper.jpg" width="250" >  
+
+### Testing & Recommendations  
+- **SBUS** has been tested and performs **very well**—it is highly responsive. **Use SBUS whenever possible.**  
+- **IBUS** appears to be less responsive than SBUS and requires further investigation.  
+
 
 
 ![power supply](https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_zone.png)
