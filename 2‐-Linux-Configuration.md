@@ -53,8 +53,10 @@ To begin, transfer the **ArduPilot executable** and **`install.py`** to your Ras
 
 Run the following commands on your local machine:  
 ```sh
-scp arducopter pi@192.168.178.93:/home/pi/
 scp install.py pi@192.168.178.93:/home/pi/
+scp ardupilot.parm pi@192.168.178.93:/home/pi
+scp arducopter pi@192.168.178.93:/home/pi/
+
 ```
 ### 🔹 Explanation:
 - The **`scp` command** transfers files over SSH.
