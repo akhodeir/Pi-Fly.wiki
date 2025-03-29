@@ -92,8 +92,11 @@ The `install.py` script performs the following tasks automatically:
 
 ## ✅ **Summary**
 With **OBAL_V2**, setting up **ArduPilot on Raspberry Pi 4** is quick and hassle-free! 🚀  
-If you have any questions
 
+```sh
+sudo cat /boot/firmware/config.txt
+sudo cat /boot/firmware/cmdline.txt
+```
 
 # Autopilot Service - systemd Configuration
 
