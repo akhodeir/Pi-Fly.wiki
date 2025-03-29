@@ -47,8 +47,18 @@ I added a **MOSFET (IRLML6344)** for **reverse polarity protection**.
 IRLML6344 is recommended if you are going to use UBEC. you can easily bypass it by connecting the drain to the source.
 
 power module (6 Pins female socket 1.25mm grid) : 
+
 <img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_module.jpg" width="250" >  
 
+## I2C Sensors and Bus Speed  
+All sensors, including:  
+- **Compass (from GPS)**  
+- **IMU and Baro**  
+- **PCA9685**  
+- **Display**  
+- **ADS1115**  
+
+are connected to the **I2C bus** of the Raspberry Pi 4. The **I2C bus speed is 400KHz**, so there is **no concern** about delays from each component.
 
 ![I2C bus](https://github.com/akhodeir/OBAL_V2/blob/main/photo/i2c_bus.png)
 
