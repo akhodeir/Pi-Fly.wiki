@@ -29,6 +29,9 @@ Use a **header jumper** to connect the **middle pin** with either **IBUS** or **
 
 ![power supply](https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_zone.png)
 
+<img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_module.jpg" width="250" >  
+
+
 ![I2C bus](https://github.com/akhodeir/OBAL_V2/blob/main/photo/i2c_bus.png)
 
 ### Powering LEDs and Buzzer  
