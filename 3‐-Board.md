@@ -46,6 +46,9 @@ I added a **MOSFET (IRLML6344)** for **reverse polarity protection**.
 
 IRLML6344 is recommended if you are going to use UBEC. you can easily bypass it by connecting the drain to the source.
 
+you can use a voltage regulator module 3.3v if you have special requirement or simply bypass the regulator by connecting VIN with VOUT on the board.
+<img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/AMS1117.jpg" width="250" >  
+
 power module (6 Pins female socket 1.25mm grid) : 
 
 <img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_module.jpg" width="250" >  
