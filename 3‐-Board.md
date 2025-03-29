@@ -66,6 +66,27 @@ are connected to the **I2C bus** of the Raspberry Pi 4. The **I2C bus speed is 4
 
 ![I2C bus](https://github.com/akhodeir/OBAL_V2/blob/main/photo/i2c_bus.png)
 
+### IMU Connection Observation  
+I decided to connect the **IMU** to **I2C** rather than using the **Serial port**, as was done in the initial OBAL.  
+
+A key observation is that many **IMUs** (e.g., **GY-91, GY-912, GY-87, GY-86, GY-85, GY-521, BNO055, Gy-BNO085, etc.**) follow the same pinout pattern:  
+**[VCC, GND, SCL, SDA]**  
+
+This allows for **interchangeability** of different IMUs without modifying the PCB layout, the software driver needs to be updated.  
+
+I tested:  
+- **GY-912 (ICM20948-based)**  
+- **GY-91 (MPU9250-based)**  
+
+Both worked fine with only **software changes** required.  
+
+### Important Note for GY-91 Users  
+If you are using the **GY-91**, ensure that the **first pin is not connected** to the board. **Keep it floating in the air.**  
+- **GY-91 Pinout:**  
+  **[VIN, 3V3, GND, SCL, SDA]**  
+- Simply **ignore the first pin (VIN)** when connecting it.
+
+
 ## Powering LEDs and Buzzer  
 I used **ULN2003A** since it is available in most electronics shops and provides enough power for the LEDs and the buzzer.![Buzzer and Leds](https://github.com/akhodeir/OBAL_V2/blob/main/photo/led_buzzer.png)
 
