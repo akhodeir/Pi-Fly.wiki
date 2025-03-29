@@ -69,6 +69,8 @@ are connected to the **I2C bus** of the Raspberry Pi 4. The **I2C bus speed is 4
 ## Powering LEDs and Buzzer  
 I used **ULN2003A** since it is available in most electronics shops and provides enough power for the LEDs and the buzzer.![Buzzer and Leds](https://github.com/akhodeir/OBAL_V2/blob/main/photo/led_buzzer.png)
 
+I am using active buzzer
+
 ## GPS Voltage Conversion  
 The **GPS (HGLRC M100-5883 GPS)** operates at **5V only**. To interface it with the Raspberry Pi, I used a simple **voltage divider** to step down the signal from **5V to 3.3V**.
 ![Logic Level Shifter](https://github.com/akhodeir/OBAL_V2/blob/main/photo/logic_level_shifter.png)
