@@ -10,7 +10,8 @@ There is two paths for the RCInput signal. one path (SBUS) that is connected to 
 ![RCInput](https://github.com/akhodeir/OBAL_V2/blob/main/photo/RC_Input.png)
 
 please use a header jumper to connect the middle pin with IBUS or SBUS.
-![pin jumper](https://github.com/akhodeir/OBAL_V2/blob/main/photo/header_jumper.jpg)
+
+<img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/header_jumper.jpg" width="250" >
 
 I tested SBUS and it is very responsive and works very well. please use it.
 IBUS seems sluggish and needs more investigation. 
