@@ -216,11 +216,11 @@ Use the `cgps` command to display the GPS data:
 
 ```sh
 cgps -s
-ç
+```
 
 use the following command to check i2c issues:
 
 ```sh
 dmesg | grep i2c
-```sh
+```
 ---
