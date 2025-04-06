@@ -6,20 +6,20 @@ The initial version of OBAL used **PWM** and **PPM** as the default receiver pro
 - **PWM** is an analog protocol that requires multiple pins, consuming valuable Raspberry Pi GPIO resources and increasing processing overhead.  
 - **PPM** is also an analog signal, making it susceptible to electrical noise, which can affect measurement accuracy.  
 
-### OBAL_V2 (IBUS/SBUS)  
-**OBAL_V2** improves upon the initial design by utilizing **IBUS** and **SBUS**, both of which are digital protocols that operate over a **UART interface**.  
+### Pi-Fly (IBUS/SBUS)  
+**Pi-Fly** improves upon the initial design by utilizing **IBUS** and **SBUS**, both of which are digital protocols that operate over a **UART interface**.  
 
 There are two signal paths for RC input:  
 
 1. **SBUS Path** → Connected to a simple **inverter (transistor)**.  
 2. **IBUS Path** → Connected to a **voltage divider** to step down the 5V RC receiver signal to 3.3V, making it compatible with the Raspberry Pi 4.  
 
-![RCInput](https://github.com/akhodeir/OBAL_V2/blob/main/photo/RC_Input.png)  
+![RCInput](https://github.com/akhodeir/Pi-Fly/blob/main/photo/RC_Input.png)  
 
 ### Selecting IBUS or SBUS  
 Use a **header jumper** to connect the **middle pin** with either **IBUS** or **SBUS**.  
 
-<img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/header_jumper.jpg" width="250" >  
+<img src="https://github.com/akhodeir/Pi-Fly/blob/main/photo/header_jumper.jpg" width="250" >  
 
 ### Testing & Recommendations  
 - **SBUS** has been tested and performs **very well**—it is highly responsive. **Use SBUS whenever possible.**  
@@ -35,7 +35,7 @@ There are **three ways** to power the system:
 
 ⚠️ **Warning:** Never use more than **one power source** at a time, as this can **damage the Raspberry Pi or the board**.  
 
-![power supply](https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_zone.png)  
+![power supply](https://github.com/akhodeir/Pi-Fly/blob/main/photo/power_zone.png)  
 
 **Note:** The measured **idle current** is **450 mA**.
 
@@ -48,11 +48,11 @@ IRLML6344 is recommended if you are going to use UBEC. you can easily bypass it 
 
 you can use a voltage regulator module 3.3v (based on ADS1117 - 3.3v) if you have special requirement or simply bypass the regulator by connecting VIN with VOUT on the board.
 
-<img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/AMS1117.jpg" width="250" >  
+<img src="https://github.com/akhodeir/Pi-Fly/blob/main/photo/AMS1117.jpg" width="250" >  
 
 power module (6 Pins female socket 1.25mm grid) : 
 
-<img src="https://github.com/akhodeir/OBAL_V2/blob/main/photo/power_module.jpg" width="250" >  
+<img src="https://github.com/akhodeir/Pi-Fly/blob/main/photo/power_module.jpg" width="250" >  
 
 ## I2C Sensors and Bus Speed  
 All sensors, including:  
@@ -64,7 +64,7 @@ All sensors, including:
 
 are connected to the **I2C bus** of the Raspberry Pi 4. The **I2C bus speed is 400KHz**, so there is **no concern** about delays from each component.
 
-![I2C bus](https://github.com/akhodeir/OBAL_V2/blob/main/photo/i2c_bus.png)
+![I2C bus](https://github.com/akhodeir/Pi-Fly/blob/main/photo/i2c_bus.png)
 
 ### IMU Connection Observation  
 I decided to connect the **IMU** to **I2C** rather than using the **Serial port**, as was done in the initial OBAL.  
@@ -88,13 +88,13 @@ If you are using the **GY-91**, ensure that the **first pin is not connected** t
 
 
 ## Powering LEDs and Buzzer  
-I used **ULN2003A** since it is available in most electronics shops and provides enough power for the LEDs and the buzzer.![Buzzer and Leds](https://github.com/akhodeir/OBAL_V2/blob/main/photo/led_buzzer.png)
+I used **ULN2003A** since it is available in most electronics shops and provides enough power for the LEDs and the buzzer.![Buzzer and Leds](https://github.com/akhodeir/Pi-Fly/blob/main/photo/led_buzzer.png)
 
 I am using active buzzer
 
 ## GPS Voltage Conversion  
 The **GPS (HGLRC M100-5883 GPS)** operates at **5V only**. To interface it with the Raspberry Pi, I used a simple **voltage divider** to step down the signal from **5V to 3.3V**.
-![Logic Level Shifter](https://github.com/akhodeir/OBAL_V2/blob/main/photo/logic_level_shifter.png)
+![Logic Level Shifter](https://github.com/akhodeir/Pi-Fly/blob/main/photo/logic_level_shifter.png)
 
 
 you can directly solder the wires of the GPS module to the board or use 6 Pins female socket 1.25mm grid
@@ -103,4 +103,4 @@ Please connect your Tx_GPS to Tx on the board since I internally re-wire the Tx 
 ## PCA9685 OE Pin Control  
 The **PCA9685** has an **OE (Output Enable) pin**, which is **active low**. It is internally connected to a **10 KΩ resistor to ground**, so I can directly connect it to an **RPI pin** for control. There is **no need** for any additional pull-up resistors or extra components, unlike the initial OBAL design.
 
-![safety switch](https://github.com/akhodeir/OBAL_V2/blob/main/photo/safety_switch.png)
+![safety switch](https://github.com/akhodeir/Pi-Fly/blob/main/photo/safety_switch.png)
