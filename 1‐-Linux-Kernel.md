@@ -24,7 +24,7 @@ You should see:
 ## ⚙️ **System Architecture Updates**
 
 - **Initial OBAL** was based on a **32-bit** system, which limited the **speed** of the system as the application accessed **32-bit chunks** in memory.
-- **OBAL_V2** has transitioned to a **64-bit** architecture with **Bookworm**, enabling better performance and scalability.
+- **Pi-Fly** has transitioned to a **64-bit** architecture with **Bookworm**, enabling better performance and scalability.
 
 ---
 
